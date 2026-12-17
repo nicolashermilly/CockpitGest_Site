@@ -1,0 +1,215 @@
+<!DOCTYPE html><html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portail agences — offre réseau — Cockpit'Gest · No Sage's Editor</title>
+<meta name="description" content="Portail agences Cockpit'Gest : déployez l'outil à vos clients avec une charte héritée et verrouillée. Modèle réseau : abonnement agence + tarif dégressif par client actif. Pré-lancement.">
+<meta name="theme-color" content="#1A1226">
+<meta property="og:title" content="Portail agences — offre réseau Cockpit'Gest">
+<meta property="og:description" content="L'agence revend indirectement Cockpit'Gest à ses clients : espaces clients hérités et verrouillés, pilotage et compteur d'usage. Modèle réseau socle + variable.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Cockpit'Gest">
+<link rel="canonical" href="https://cockpitgest-site.no-sages-editor.com/portail-agences.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>/* Cockpit'Gest — charte site produit (aubergine / violet). Tokens repris de l'accueil / tarifs. */
+:root{
+  --base:#1A1226; --surface:#211A2E; --surface-2:#2A2138; --line:#3A2E4D;
+  --accent:#A855F7; --accent-light:#D8B4FE; --accent-deep:#7C3AED;
+  --text:#EDE7F5; --text-muted:#A99FB8; --text-dim:#7C7188;
+  --ok:#34D399; --soon:#FBBF24;
+  --grad:linear-gradient(100deg,#7C3AED,#A855F7);
+  --display:'Space Grotesk',system-ui,sans-serif;
+  --body:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+  --maxw:1080px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--base);color:var(--text);font-family:var(--body);line-height:1.65;-webkit-font-smoothing:antialiased}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+a{color:inherit;text-decoration:none}
+.nav{position:sticky;top:0;z-index:50;background:rgba(26,18,38,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:600;font-size:1.05rem}
+.brand svg{width:30px;height:30px}.brand .accent{color:var(--accent-light)}
+.nav-links{display:flex;align-items:center;gap:26px;font-size:.92rem}
+.nav-links a{color:var(--text-muted);transition:color .15s}
+.nav-links a:hover,.nav-links a.active{color:var(--text)}
+.nav-cta{padding:8px 16px;border-radius:9px;background:var(--grad);color:#fff!important;font-weight:500}
+@media(max-width:860px){.nav-links a:not(.nav-cta):not(.active){display:none}}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:11px;font-weight:500;font-size:.98rem;transition:transform .12s,background .15s}
+.btn-primary{background:var(--grad);color:#fff;background-size:170% 100%;transition:transform .12s,background-position .45s ease,box-shadow .2s}
+.btn-primary:hover{transform:translateY(-1px);background-position:100% 0;box-shadow:0 12px 30px -12px rgba(168,85,247,.7)}
+.btn-ghost{border:1px solid var(--line);color:var(--text)}
+.btn-ghost:hover{background:var(--surface-2)}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px}
+.hero{position:relative;overflow:hidden;padding:56px 0 30px;background:radial-gradient(54em 30em at 16% -10%,rgba(168,85,247,.20),transparent 70%),radial-gradient(48em 28em at 96% 0,rgba(124,58,237,.16),transparent 70%);border-bottom:1px solid var(--line)}
+.hero>.wrap{position:relative;z-index:1}
+.beta{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:12px;color:var(--accent-light);background:rgba(168,85,247,.12);border:1px solid rgba(168,85,247,.42);border-radius:99px;padding:7px 15px;margin-bottom:18px}
+.beta .pt{width:7px;height:7px;border-radius:50%;background:var(--grad);box-shadow:0 0 10px rgba(168,85,247,.8)}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:var(--accent-light);margin-bottom:14px}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(2rem,5vw,3rem);line-height:1.07;letter-spacing:-.02em;max-width:18ch;margin-bottom:16px}
+h1 .accent{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{color:var(--text-muted);font-size:1.1rem;max-width:62ch;margin-bottom:8px}
+section.block{padding:40px 0 56px}
+/* Pricing grid */
+.prices{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:22px}
+@media(max-width:860px){.prices{grid-template-columns:1fr}}
+.price{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px 24px;transition:border-color .2s,transform .15s}
+.price:hover{border-color:var(--accent);transform:translateY(-3px)}
+.price.feat{border-color:var(--accent);box-shadow:0 30px 70px -40px rgba(168,85,247,.6)}
+.price .tag{position:absolute;top:-11px;left:24px;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 11px;border-radius:99px;background:var(--grad);color:#fff}
+.price .pname{font-family:var(--display);font-weight:600;font-size:1.3rem;margin-bottom:4px}
+.price .ptarget{font-size:.9rem;color:var(--text-muted);margin-bottom:18px;min-height:2.6em}
+.price .amount{font-family:var(--display);font-weight:700;font-size:2.5rem;line-height:1;letter-spacing:-.02em}
+.price .amount .cur{font-size:1.1rem;font-weight:600;color:var(--text-muted);vertical-align:top}
+.price .amount .unit{font-size:1rem;font-weight:600;color:var(--text-muted)}
+.price .per{font-size:.88rem;color:var(--text-dim);margin:6px 0 2px}
+.price .peryear{font-family:var(--mono);font-size:11.5px;color:var(--accent-light);min-height:1.2em;margin-bottom:18px}
+.price ul.inc{list-style:none;padding:0;margin:0}
+.price ul.inc li{position:relative;padding-left:22px;font-size:.9rem;color:var(--text-muted);margin:7px 0}
+.price ul.inc li::before{content:"\2713";position:absolute;left:0;color:var(--ok);font-weight:700}
+.allin{margin-top:26px;background:var(--surface);border:1px dashed var(--line);border-radius:14px;padding:18px 20px}
+.allin h3{font-family:var(--display);font-weight:600;font-size:1.05rem;margin-bottom:10px}
+.allin .chips{display:flex;flex-wrap:wrap;gap:8px}
+.allin .chip{font-size:.84rem;padding:6px 12px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line);color:var(--text-muted)}
+.allin .chip .soon{color:var(--soon);font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.05em;margin-left:6px}
+.note{background:var(--surface-2);border:1px solid var(--line);border-left:3px solid var(--soon);border-radius:10px;padding:14px 16px;margin:24px 0;font-size:.92rem;color:var(--text-muted)}
+.note b{color:var(--text)}
+.sec-head{max-width:66ch;margin:44px 0 18px}
+h2{font-family:var(--display);font-weight:600;font-size:1.6rem;letter-spacing:-.01em;margin-bottom:10px}
+.sec-head p{color:var(--text-muted)}
+/* Feature trio */
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
+@media(max-width:860px){.trio{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px 20px}
+.card h3{font-family:var(--display);font-weight:600;font-size:1.08rem;margin-bottom:8px}
+.card p{font-size:.92rem;color:var(--text-muted)}
+.scroll-x{overflow-x:auto}
+.ctable{width:100%;border-collapse:collapse;font-size:.93rem;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:18px}
+.ctable th,.ctable td{padding:13px 14px;border-bottom:1px solid var(--line);text-align:left}
+.ctable thead th{background:var(--surface-2);font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--text-muted);font-weight:500;text-align:center}
+.ctable thead th:first-child{text-align:left}
+.ctable tbody tr:last-child td{border-bottom:none}
+.ctable td:first-child{color:var(--text-muted)}
+.ctable td.c{text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+.cta-final{text-align:center;margin-top:48px}
+.final-box{position:relative;overflow:hidden;border-radius:24px;padding:48px 32px;text-align:center;color:#fff;background:linear-gradient(120deg,#7C3AED,#A855F7,#C026D3,#7C3AED);background-size:300% 300%;animation:grad 13s ease infinite}
+@keyframes grad{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.final-box>*{position:relative;z-index:1}
+.final-box h2{color:#fff;margin-bottom:12px}
+.final-box p{color:rgba(255,255,255,.92);max-width:54ch;margin:0 auto 22px}
+.final-box .btn-primary{background:#fff;color:var(--accent-deep)}
+.final-box .btn-ghost{border-color:rgba(255,255,255,.6);color:#fff}
+footer{border-top:1px solid var(--line);padding:30px 0;font-size:.88rem;color:var(--text-dim);margin-top:48px}
+.foot-inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+.foot-links{display:flex;flex-wrap:wrap;gap:18px}
+.foot-links a{color:var(--text-muted)}.foot-links a:hover{color:var(--accent-light)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header class="nav"><div class="wrap nav-inner">
+  <a class="brand" href="/" aria-label="Cockpit'Gest — accueil"><svg viewBox="0 0 40 40" role="img" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7C3AED"/><stop offset="1" stop-color="#A855F7"/></linearGradient></defs><rect x="1.5" y="1.5" width="37" height="37" rx="11" fill="none" stroke="url(#g)" stroke-width="2"/><text x="20" y="20" font-family="'JetBrains Mono',monospace" font-size="22" font-weight="500" fill="url(#g)" text-anchor="middle" dominant-baseline="central">@</text></svg><span>Cockpit'<span class="accent">Gest</span></span></a>
+  <nav class="nav-links" aria-label="Navigation principale">
+    <a href="/fonctionnalites/">Fonctionnalités</a><a href="/nouveautes.html">Nouveautés</a>
+    <a href="/pour-qui/">Pour qui</a>
+    <a href="/tarifs.html">Tarifs</a>
+    <a href="/faq.html">FAQ</a>
+    <a class="nav-cta" href="https://reservation.no-sages-editor.com/reservation?type=demo-cockpitgest">Réserver une démo</a>
+  </nav></div></header>
+<main>
+
+<section class="hero"><div class="wrap">
+  <span class="beta"><span class="pt"></span> Bêta · ouverture commerciale à venir</span>
+  <p class="eyebrow">Offre réseau · portail agences</p>
+  <h1>Déployez Cockpit'Gest <span class="accent">à vos clients</span>.</h1>
+  <p class="lede">Le <b>portail agences</b> permet à une agence de déployer Cockpit'Gest pour ses propres clients : chaque client obtient un <b>espace isolé</b> qui <b>hérite</b> de la charte et de la ligne éditoriale de l'agence — <b>verrouillées</b>, non débrayables. L'agence pilote tous les espaces et suit leur usage. L'agence <b>revend indirectement</b> l'outil à ses clients.</p>
+  <div class="cta-row">
+    <a class="btn btn-primary" href="https://reservation.no-sages-editor.com/reservation?type=demo-cockpitgest">Réserver une démo réseau</a>
+    <a class="btn btn-ghost" href="/pour-qui/agences.html">Pour les agences</a>
+    <a class="btn btn-ghost" href="/tarifs.html">Offre standard</a>
+  </div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <div class="sec-head"><h2>Un réseau, une charte, des espaces clients</h2>
+    <p>Trois principes : l'héritage descend la charte de l'agence, le verrou empêche d'en sortir, le pilotage mesure l'usage de chaque espace.</p></div>
+  <div class="trio">
+    <div class="card"><h3>Créer un espace client</h3><p>Chaque client final obtient son espace isolé, provisionné depuis le code agence. Un espace = un client.</p></div>
+    <div class="card"><h3>Charte héritée &amp; verrouillée</h3><p>La charte graphique et la ligne éditoriale de l'agence descendent dans chaque espace, non débrayables : les communications restent cohérentes avec le réseau.</p></div>
+    <div class="card"><h3>Piloter &amp; mesurer</h3><p>L'agence liste ses espaces et suit leur usage (espaces actifs, volumes). Le générateur bi-registre, la banque photo et la diffusion restent ceux de Cockpit'Gest.</p></div>
+  </div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <div class="sec-head"><h2>Tarif réseau</h2>
+    <p>Ce que l'agence règle à No Sage's Editor : un socle d'abonnement, puis un tarif dégressif par client actif. La facturation de l'agence à ses propres clients se gère hors de l'application en v1.</p></div>
+  <div class="prices">
+    <div class="price feat">
+      <span class="tag">Socle réseau</span>
+      <div class="pname">Abonnement agence</div>
+      <div class="ptarget">La base du portail : créer et piloter les espaces clients.</div>
+      <div class="amount"><span class="cur">€</span>79<span class="unit"> /mois</span></div>
+      <div class="per">3 espaces clients actifs inclus</div>
+      <div class="peryear">Facturé à l'agence (tarif réseau)</div>
+      <ul class="inc">
+        <li>Création d'espaces clients (1 espace = 1 client)</li>
+        <li>Charte &amp; ligne éditoriale héritées et verrouillées</li>
+        <li>Pilotage des espaces + compteur d'usage</li>
+        <li>Générateur bi-registre, banque photo, diffusion</li>
+      </ul>
+    </div>
+    <div class="price">
+      <span class="tag">Variable</span>
+      <div class="pname">Par client actif</div>
+      <div class="ptarget">Au-delà des 3 inclus, chaque espace client actif supplémentaire.</div>
+      <div class="amount"><span class="cur">€</span>15<span class="unit"> /mois</span></div>
+      <div class="per">par client actif supplémentaire</div>
+      <div class="peryear">Dégressif : 10 € /mois au-delà du 10e client actif</div>
+      <ul class="inc">
+        <li>Compté automatiquement (espaces actifs)</li>
+        <li>Tarif dégressif au volume</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="scroll-x"><table class="ctable">
+    <thead><tr><th>Clients actifs (espaces)</th><th>Tarif variable / client actif / mois</th></tr></thead>
+    <tbody>
+      <tr><td>1 à 3</td><td class="c">Inclus dans le socle</td></tr>
+      <tr><td>4 à 10</td><td class="c">15 €</td></tr>
+      <tr><td>11 et plus</td><td class="c">10 €</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="note"><b>Facturation des clients finals : hors outil (v1).</b> L'agence revend indirectement Cockpit'Gest à ses clients ; la facturation de l'agence à ses propres clients se gère en dehors de l'application en v1. Le tarif ci-dessus est ce que l'agence règle à No Sage's Editor.</div>
+  <div class="note"><b>Pré-lancement :</b> l'inscription et le paiement en ligne ne sont pas encore ouverts. Pour cadrer un déploiement réseau, demandez une démo.</div>
+
+  <div class="allin">
+    <h3>À venir (prochaines versions)</h3>
+    <div class="chips">
+      <span class="chip">Facturation client intégrée <span class="soon">à venir</span></span>
+      <span class="chip">Marque blanche <span class="soon">à venir</span></span>
+      <span class="chip">Self-service agence <span class="soon">à venir</span></span>
+    </div>
+  </div>
+</div></section>
+
+<section class="cta-final"><div class="wrap">
+  <div class="final-box">
+    <h2>Un réseau à équiper ?</h2>
+    <p>On cadre votre déploiement sur un cas réel : codes agence, espaces clients, charte héritée. Sans engagement.</p>
+    <div class="cta-row" style="justify-content:center"><a class="btn btn-primary" href="https://reservation.no-sages-editor.com/reservation?type=demo-cockpitgest">Réserver une démo réseau</a><a class="btn btn-ghost" href="/pour-qui/agences.html">Pour les agences</a></div>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap foot-inner">
+  <span>© 2026 No Sage's Editor · Cockpit'Gest</span>
+  <div class="foot-links">
+    <a href="/fonctionnalites/">Fonctionnalités</a>
+    <a href="/pour-qui/">Pour qui</a>
+    <a href="/tarifs.html">Offres &amp; démo</a>
+    <a href="/portail-agences.html">Portail agences</a>
+    <a href="/faq.html">FAQ</a>
+    <a href="/juridique.html#ml">Mentions légales</a><a href="/juridique.html#cgu">CGU</a><a href="/juridique.html#cgv">CGV</a><a href="/juridique.html#conf">Confidentialité</a><a href="https://no-sages-editor.com/">No Sage's Editor</a>
+    <a href="mailto:contact@no-sages-editor.com">Contact</a>
+  </div></div></footer>
+
+</body></html>
