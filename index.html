@@ -12,15 +12,33 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Cockpit'Gest",
-  "applicationCategory": "BusinessApplication",
-  "operatingSystem": "Web",
-  "inLanguage": "fr",
-  "url": "https://cockpitgest-site.no-sages-editor.com/",
-  "image": "https://cockpitgest-site.no-sages-editor.com/assets/og/accueil.png",
-  "description": "Cockpit'Gest réunit prospection, contenus, diffusion multicanal et pilotage par objectifs dans une interface unique, multi-entreprise, adossée à un socle de gestion NF525.",
-  "publisher": { "@type": "Organization", "name": "No Sage's Editor" }
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://no-sages-editor.com/#org",
+      "name": "No Sage's Editor",
+      "url": "https://no-sages-editor.com/"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://cockpitgest-site.no-sages-editor.com/#website",
+      "name": "Cockpit'Gest",
+      "url": "https://cockpitgest-site.no-sages-editor.com/",
+      "publisher": { "@id": "https://no-sages-editor.com/#org" },
+      "inLanguage": "fr-FR"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Cockpit'Gest",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "fr",
+      "url": "https://cockpitgest-site.no-sages-editor.com/",
+      "image": "https://cockpitgest-site.no-sages-editor.com/assets/og/accueil.png",
+      "description": "Cockpit'Gest réunit prospection, contenus, diffusion multicanal et pilotage par objectifs dans une interface unique, multi-entreprise, adossée à un socle de gestion NF525.",
+      "publisher": { "@id": "https://no-sages-editor.com/#org" }
+    }
+  ]
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
