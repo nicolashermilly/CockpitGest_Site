@@ -2,7 +2,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Offres &amp; démo — Cockpit'Gest · No Sage's Editor</title>
 <meta name="description" content="Cockpit'Gest est en pré-lancement : découvrez-le en demandant une démo. Les offres et tarifs seront communiqués à l'ouverture commerciale.">
-<meta name="theme-color" content="#1A1226">
+<meta name="theme-color" content="#0F172A">
 <meta property="og:title" content="Découvrir Cockpit'Gest — demander une démo">
 <meta property="og:description" content="Cockpit'Gest est en pré-lancement. Demandez une démo : on configure l'outil sur votre activité, sans engagement.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Cockpit'Gest">
@@ -10,11 +10,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>/* Cockpit'Gest — charte site produit (aubergine / violet). Tokens repris de l'accueil. */
 :root{
-  --base:#1A1226; --surface:#211A2E; --surface-2:#2A2138; --line:#3A2E4D;
-  --accent:#A855F7; --accent-light:#D8B4FE; --accent-deep:#7C3AED;
-  --text:#EDE7F5; --text-muted:#A99FB8; --text-dim:#7C7188;
+  --base:#0F172A; --surface:#111C33; --surface-2:#15223C; --line:#24344F;
+  --accent:#4F46E5; --accent-light:#A5B4FC; --accent-deep:#4338CA;
+  --text:#E8EEF9; --text-muted:#9FB0CC; --text-dim:#6B7A90;
   --ok:#34D399; --soon:#FBBF24;
-  --grad:linear-gradient(100deg,#7C3AED,#A855F7);
+  --grad:linear-gradient(100deg,#4F46E5,#06B6D4);
   --display:'Space Grotesk',system-ui,sans-serif;
   --body:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
   --mono:'JetBrains Mono',ui-monospace,monospace;
@@ -25,7 +25,7 @@ html{scroll-behavior:smooth}
 body{background:var(--base);color:var(--text);font-family:var(--body);line-height:1.65;-webkit-font-smoothing:antialiased}
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
 a{color:inherit;text-decoration:none}
-.nav{position:sticky;top:0;z-index:50;background:rgba(26,18,38,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{position:sticky;top:0;z-index:50;background:rgba(15,23,42,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .nav-inner{display:flex;align-items:center;justify-content:space-between;height:62px}
 .brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:600;font-size:1.05rem}
 .brand svg{width:30px;height:30px}.brand .accent{color:var(--accent-light)}
@@ -36,14 +36,14 @@ a{color:inherit;text-decoration:none}
 @media(max-width:860px){.nav-links a:not(.nav-cta):not(.active){display:none}}
 .btn{display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:11px;font-weight:500;font-size:.98rem;transition:transform .12s,background .15s}
 .btn-primary{background:var(--grad);color:#fff;background-size:170% 100%;transition:transform .12s,background-position .45s ease,box-shadow .2s}
-.btn-primary:hover{transform:translateY(-1px);background-position:100% 0;box-shadow:0 12px 30px -12px rgba(168,85,247,.7)}
+.btn-primary:hover{transform:translateY(-1px);background-position:100% 0;box-shadow:0 12px 30px -12px rgba(79,70,229,.7)}
 .btn-ghost{border:1px solid var(--line);color:var(--text)}
 .btn-ghost:hover{background:var(--surface-2)}
 .cta-row{display:flex;flex-wrap:wrap;gap:14px}
-.hero{position:relative;overflow:hidden;padding:56px 0 30px;background:radial-gradient(54em 30em at 16% -10%,rgba(168,85,247,.20),transparent 70%),radial-gradient(48em 28em at 96% 0,rgba(124,58,237,.16),transparent 70%);border-bottom:1px solid var(--line)}
+.hero{position:relative;overflow:hidden;padding:56px 0 30px;background:radial-gradient(54em 30em at 16% -10%,rgba(79,70,229,.20),transparent 70%),radial-gradient(48em 28em at 96% 0,rgba(67,56,202,.16),transparent 70%);border-bottom:1px solid var(--line)}
 .hero>.wrap{position:relative;z-index:1}
-.beta{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:12px;color:var(--accent-light);background:rgba(168,85,247,.12);border:1px solid rgba(168,85,247,.42);border-radius:99px;padding:7px 15px;margin-bottom:18px}
-.beta .pt{width:7px;height:7px;border-radius:50%;background:var(--grad);box-shadow:0 0 10px rgba(168,85,247,.8)}
+.beta{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:12px;color:var(--accent-light);background:rgba(79,70,229,.12);border:1px solid rgba(79,70,229,.42);border-radius:99px;padding:7px 15px;margin-bottom:18px}
+.beta .pt{width:7px;height:7px;border-radius:50%;background:var(--grad);box-shadow:0 0 10px rgba(79,70,229,.8)}
 .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:var(--accent-light);margin-bottom:14px}
 h1{font-family:var(--display);font-weight:700;font-size:clamp(2rem,5vw,3rem);line-height:1.07;letter-spacing:-.02em;max-width:18ch;margin-bottom:16px}
 h1 .accent{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -59,7 +59,7 @@ section.block{padding:40px 0 56px}
 @media(max-width:860px){.prices{grid-template-columns:1fr}}
 .price{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px 24px;transition:border-color .2s,transform .15s}
 .price:hover{border-color:var(--accent);transform:translateY(-3px)}
-.price.feat{border-color:var(--accent);box-shadow:0 30px 70px -40px rgba(168,85,247,.6)}
+.price.feat{border-color:var(--accent);box-shadow:0 30px 70px -40px rgba(79,70,229,.6)}
 .price .tag{position:absolute;top:-11px;left:24px;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 11px;border-radius:99px;background:var(--grad);color:#fff}
 .price .pname{font-family:var(--display);font-weight:600;font-size:1.3rem;margin-bottom:4px}
 .price .ptarget{font-size:.9rem;color:var(--text-muted);margin-bottom:18px;min-height:2.6em}
@@ -103,7 +103,7 @@ details.qa[open]>summary::after{transform:rotate(45deg)}
 details.qa .a{padding:0 18px 18px;color:var(--text-muted);font-size:.95rem}
 details.qa .a b{color:var(--text)}
 .cta-final{text-align:center;margin-top:48px}
-.final-box{position:relative;overflow:hidden;border-radius:24px;padding:48px 32px;text-align:center;color:#fff;background:linear-gradient(120deg,#7C3AED,#A855F7,#C026D3,#7C3AED);background-size:300% 300%;animation:grad 13s ease infinite}
+.final-box{position:relative;overflow:hidden;border-radius:24px;padding:48px 32px;text-align:center;color:#fff;background:linear-gradient(120deg,#4F46E5,#06B6D4,#06B6D4,#4F46E5);background-size:300% 300%;animation:grad 13s ease infinite}
 @keyframes grad{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
 .final-box>*{position:relative;z-index:1}
 .final-box h2{color:#fff;margin-bottom:12px}
@@ -118,7 +118,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;font-size:.88rem;color:va
 </style><link rel="canonical" href="https://cockpitgest-site.no-sages-editor.com/tarifs.html">
 </head><body>
 <header class="nav"><div class="wrap nav-inner">
-  <a class="brand" href="/" aria-label="Cockpit'Gest — accueil"><svg viewBox="0 0 40 40" role="img" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7C3AED"/><stop offset="1" stop-color="#A855F7"/></linearGradient></defs><rect x="1.5" y="1.5" width="37" height="37" rx="11" fill="none" stroke="url(#g)" stroke-width="2"/><text x="20" y="20" font-family="'JetBrains Mono',monospace" font-size="22" font-weight="500" fill="url(#g)" text-anchor="middle" dominant-baseline="central">@</text></svg><span>Cockpit'<span class="accent">Gest</span></span></a>
+  <a class="brand" href="/" aria-label="Cockpit'Gest — accueil"><svg viewBox="0 0 40 40" role="img" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4F46E5"/><stop offset="1" stop-color="#06B6D4"/></linearGradient></defs><rect x="1.5" y="1.5" width="37" height="37" rx="11" fill="none" stroke="url(#g)" stroke-width="2"/><text x="20" y="20" font-family="'JetBrains Mono',monospace" font-size="22" font-weight="500" fill="url(#g)" text-anchor="middle" dominant-baseline="central">@</text></svg><span>Cockpit'<span class="accent">Gest</span></span></a>
   <nav class="nav-links" aria-label="Navigation principale">
     <a href="/fonctionnalites/">Fonctionnalités</a><a href="/nouveautes.html">Nouveautés</a>
     <a href="/pour-qui/">Pour qui</a>
